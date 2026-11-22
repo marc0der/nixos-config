@@ -1,0 +1,6 @@
+#!/bin/sh
+# core.hooksPath hides each repo's own hooks; run the one this hook is named after.
+common=$(git rev-parse --git-common-dir 2>/dev/null) || exit 0
+hook="$common/hooks/${0##*/}"
+[ -x "$hook" ] || exit 0
+exec "$hook" "$@"

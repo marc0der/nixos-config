@@ -1,0 +1,8 @@
+#!/bin/sh
+# Exit 0 when a Ralph run is among this process's ancestors, else 1.
+pid=$PPID
+while [ "${pid:-0}" -gt 1 ]; do
+    tr '\0' '\n' < "/proc/$pid/cmdline" 2>/dev/null | head -n 2 | grep -qE '(^|/)ralph$' && exit 0
+    pid=$(awk '/^PPid:/ { print $2 }' "/proc/$pid/status" 2>/dev/null)
+done
+exit 1

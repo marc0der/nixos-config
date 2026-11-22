@@ -1,0 +1,18 @@
+#!/bin/sh
+# Refuse a push to main or master from inside a Ralph run, then run the repo's own pre-push.
+here=$(dirname -- "$(readlink -f -- "$0")")
+input=$(cat)
+if "$here/under-ralph"; then
+    printf '%s\n' "$input" | while read -r local_ref local_sha remote_ref remote_sha; do
+        case "$remote_ref" in
+            refs/heads/main | refs/heads/master)
+                echo "Blocked by global pre-push hook: no push to ${remote_ref#refs/heads/} during a Ralph run." >&2
+                exit 1
+                ;;
+        esac
+    done || exit 1
+fi
+common=$(git rev-parse --git-common-dir 2>/dev/null) || exit 0
+hook="$common/hooks/pre-push"
+[ -x "$hook" ] || exit 0
+{ [ -z "$input" ] || printf '%s\n' "$input"; } | exec "$hook" "$@"
