@@ -2,20 +2,14 @@
 #
 # Registers XDG desktop entries that launch specific web apps as standalone
 # Brave windows (Ozone Wayland) with their own icons: Groove Trainer, Todoist,
-# ChatGPT, Discord. Bundled here so adding/removing an entry is a
-# one-place change and home.nix stays focused on top-level configuration.
-#
-# Discord tracks the personal profile, which lives in a different directory per
-# machine.
+# ChatGPT. Bundled here so adding/removing an entry is a one-place change and
+# home.nix stays focused on top-level configuration.
 #
 # Options:
 #   local.web-app-launchers.enable - Install the Brave web-app .desktop entries
-#   local.web-app-launchers.personalProfile - Brave profile directory holding the
-#     personal profile; differs per machine (default: "Default")
 #
 # Example usage:
 #   local.web-app-launchers.enable = true;
-#   local.web-app-launchers.personalProfile = "Marco";
 {
   config,
   lib,
@@ -28,12 +22,6 @@ in
 {
   options.local.web-app-launchers = {
     enable = lib.mkEnableOption "Brave web-app .desktop entries";
-
-    personalProfile = lib.mkOption {
-      type = lib.types.str;
-      default = "Default";
-      description = "Brave profile directory holding the personal profile";
-    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -76,19 +64,6 @@ in
         ];
         comment = "ChatGPT";
         icon = "chatgpt";
-      };
-
-      discord = {
-        name = "Discord";
-        exec = ''brave --new-window --enable-features=UseOzonePlatform --ozone-platform=wayland --profile-directory=${cfg.personalProfile} --app="https://discord.com/channels/@me/1474759623209783327" %U'';
-        terminal = false;
-        type = "Application";
-        categories = [
-          "Network"
-          "InstantMessaging"
-        ];
-        comment = "Discord";
-        icon = "discord";
       };
     };
   };

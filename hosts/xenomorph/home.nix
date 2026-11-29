@@ -5,7 +5,6 @@
   home.packages = with pkgs; [
     ansible
     calibre
-    discord
     doctl
     ffmpeg
     libplacebo

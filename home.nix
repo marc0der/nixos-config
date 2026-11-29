@@ -21,6 +21,7 @@
     chafa
     desktop-file-utils
     devcontainer
+    discord
     firefox
     fzf
     gh

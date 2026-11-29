@@ -30,9 +30,6 @@ in
   # SSH configuration
   local.ssh-config.enable = true;
 
-  # Brave: personal profile lives in its own directory on this host
-  local.web-app-launchers.personalProfile = "Marco";
-
   # Keyring services: KWallet and Plasma's PolKit agent take over
   local.keyring-services = {
     gnomeKeyring = false;
