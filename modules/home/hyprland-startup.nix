@@ -1,7 +1,7 @@
 # Hyprland Startup Programs Module
 #
 # Programs launched once when Hyprland starts: Waybar, 1Password,
-# Vorta, pywal colour application, and cliphist clipboard watchers.
+# pywal colour application, and cliphist clipboard watchers.
 #
 # Options:
 #   local.hyprland-startup.enable - Enable Hyprland startup programs (default: false)
