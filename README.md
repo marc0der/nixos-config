@@ -153,7 +153,7 @@ for that reason.
 
 ## Repository Structure
 
-This is a flake-based repository using **NixOS 26.05**.
+This is a flake-based repository using **NixOS 26.11**.
 
 ```
 .
