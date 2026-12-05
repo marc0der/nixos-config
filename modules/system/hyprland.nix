@@ -1,7 +1,7 @@
 # Hyprland Desktop Environment Module
 #
 # This module provides Hyprland window manager configuration including
-# hyprlock for screen locking and UWSM session management.
+# hyprlock for screen locking.
 #
 # Options:
 #   local.programs.hyprland-desktop.enable - Enable Hyprland desktop environment
@@ -24,10 +24,7 @@ with lib;
   };
 
   config = mkIf config.local.programs.hyprland-desktop.enable {
-    programs.hyprland = {
-      enable = true;
-      withUWSM = true;
-    };
+    programs.hyprland.enable = true;
 
     programs.hyprlock.enable = true;
 
