@@ -41,6 +41,9 @@ in
       gnome-keyring
     ];
 
+    # wlogout actions (style.css is pywal-generated)
+    xdg.configFile."wlogout/layout".source = ../../wlogout/layout;
+
     services = {
       gnome-keyring = {
         enable = true;
