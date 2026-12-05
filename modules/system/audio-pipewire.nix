@@ -1,7 +1,7 @@
 # PipeWire audio with Bluetooth codec tuning
 #
-# Replaces PulseAudio with PipeWire (ALSA, JACK, and PulseAudio compatibility
-# layers all on) and tunes the Wireplumber BlueZ monitor for the full set of
+# Replaces PulseAudio with PipeWire (ALSA and PulseAudio compatibility layers
+# on; JACK apps are wrapped individually) and tunes the Wireplumber BlueZ monitor for the full set of
 # headset roles and high-quality codecs (aptX HD, LDAC, AAC, SBC XQ, etc.).
 # `security.rtkit.enable` is bundled because PipeWire requires it for
 # realtime-priority audio threads.
@@ -34,7 +34,6 @@ in
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-      jack.enable = true;
     };
 
     services.pipewire.wireplumber.extraConfig."10-bluez" = {

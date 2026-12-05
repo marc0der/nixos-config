@@ -18,6 +18,18 @@
 
 let
   cfg = config.local.profiles.music-production;
+
+  # Ardour with pipewire's JACK libraries
+  ardourPwJack = pkgs.symlinkJoin {
+    name = "ardour-pw-jack";
+    paths = [ pkgs.ardour ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      for bin in $out/bin/*; do
+        wrapProgram "$bin" --prefix LD_LIBRARY_PATH : ${pkgs.pipewire.jack}/lib
+      done
+    '';
+  };
 in
 {
   options.local.profiles.music-production = {
@@ -26,7 +38,7 @@ in
 
   config = lib.mkIf cfg.enable {
     home.packages = with pkgs; [
-      ardour
+      ardourPwJack
       musescore
       transcribe
       ffmpeg
