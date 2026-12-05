@@ -55,6 +55,9 @@ in
         description = "Administrator";
         extraGroups = [ "wheel" ];
       };
+
+      # SDDM: hide the recovery admin from the login screen
+      services.displayManager.sddm.settings.Users.HideUsers = "admin";
     }
 
     (lib.mkIf cfg.enable {
