@@ -1,6 +1,6 @@
 ---
 name: review-spec
-description: Adversarially review a specification for defects, then walk the user through resolving them one by one and commit the amended spec. Use when the user wants a spec stress-tested, red-teamed, or hardened before implementation.
+description: Adversarially review a specification for defects, walk the user through resolving the Critical and Major ones one by one, auto-apply the Minor and Nit fixes, and commit the amended spec. Use when the user wants a spec stress-tested, red-teamed, or hardened before implementation.
 allowed-tools: Read, Grep, Glob, Edit, Bash, Agent, Task, AskUserQuestion, Skill
 ---
 
@@ -101,13 +101,17 @@ Do not dump the full report. Show the reviewer's **Verdict** and **Defects** lin
 |----|----------|-------|
 | AR-01 | Critical | <reviewer's title> |
 
-Do not re-order, re-grade, or re-title the defects, and do not add your own opinion of the findings. The full detail of each defect is shown when you reach it in step 5.
+Do not re-order, re-grade, or re-title the defects, and do not add your own opinion of the findings. The full detail of each Critical and Major defect is shown when you reach it in step 5.
 
-If the reviewer returned no defects, say so and stop. Nothing to resolve, nothing to commit.
+Below the table, say in one line how many defects you will ask about (Critical and Major) and how many will be applied automatically after that (Minor and Nit).
 
-### 5. Resolve, one defect at a time
+If the reviewer returned no defects, say so and stop. Nothing to resolve, nothing to commit. If there are no Critical or Major defects, skip step 5 and go straight to step 6.
 
-Walk the register in order, starting at AR-01. Every defect goes through the same four steps, and the last defect gets exactly the same treatment as the first: re-read (5a), ask with the full briefing (5b), act on the answer (5c), then back to 5a for the next defect. Never batch two defects into one call.
+### 5. Resolve Critical and Major defects, one at a time
+
+Only Critical and Major defects are asked about. Minor and Nit defects are never asked about: they are handled in step 6.
+
+Walk the Critical and Major defects in register order, starting at AR-01. Every one of them goes through the same four steps, and the last defect gets exactly the same treatment as the first: re-read (5a), ask with the full briefing (5b), act on the answer (5c), then back to 5a for the next defect. Never batch two defects into one call.
 
 #### 5a. Re-read the defect
 
@@ -141,10 +145,11 @@ ORIGINAL TEXT
 <Severity>: <one plain sentence naming the actual decision>
 ```
 
+- N in the first line is the number of Critical and Major defects, not the register total.
 - The dialog does not render markdown. Write plain text only: no `#`, `**`, `*` or backticks. The caps labels are the headings, each followed by prose in full sentences, never bullets or fragments.
 - Use the reviewer's wording so the user decides on the reviewer's claim, not your paraphrase. You may add one short clarifying phrase where a field still assumes knowledge the user lacks, such as an undefined term or a reference to another section. Do not drop, shorten, or soften any section, however far into the register you are.
 - **Original text** is the exact text the fix would replace, read from the spec itself. When the defect is a gap and there is no text to replace, quote the text the fix would be inserted next to.
-- The final line starts with the severity word exactly as the reviewer graded it (`Critical`, `Major`, `Minor` or `Nit`), then names the decision, e.g. "Major: How many times should the sync job retry before giving up?" Never "How do you want to resolve AR-03?"
+- The final line starts with the severity word exactly as the reviewer graded it (`Critical` or `Major`), then names the decision, e.g. "Major: How many times should the sync job retry before giving up?" Never "How do you want to resolve AR-03?"
 
 The rest of the call:
 
@@ -167,13 +172,24 @@ The rest of the call:
 
 Record the status, and for a fix one plain line on what the spec now says, in the defect's `**Status:**` line in `review-register.md`.
 
-Then return to 5a for the next defect. Do not revisit a resolved defect, and do not re-run the reviewer against your own edits.
+Then return to 5a for the next Critical or Major defect. Do not revisit a resolved defect, and do not re-run the reviewer against your own edits.
 
-### 6. Close out
+### 6. Auto-apply Minor and Nit fixes
+
+Once every Critical and Major defect is resolved, apply the reviewer's **Resolution** for each Minor and Nit defect, in register order, without asking.
+
+For each one, re-read its block from `review-register.md` and the spec at its **Location**, then:
+
+- If the text the **Resolution** replaces (or, for a gap, the text it inserts next to) is still in the spec verbatim, make the edit exactly as the reviewer wrote it. Status `Fixed (auto)`, with one plain line on what the spec now says.
+- If that text is gone because an earlier fix rewrote it, do not edit the spec and do not adapt the fix. Status `Superseded`, with one plain line naming the defect whose fix rewrote it.
+
+Do not print anything per defect during this step; the summary in step 7 reports them all.
+
+### 7. Close out
 
 Commit first, so the report can say what was committed:
 
-- If at least one defect was Fixed, invoke the `commit` skill to commit the spec.
+- If at least one defect was Fixed (including `Fixed (auto)`), invoke the `commit` skill to commit the spec.
 - If nothing was Fixed, skip the commit.
 - If the spec lives inside a git submodule, commit inside that submodule. Do not commit the parent repo's submodule pointer yourself unless asked.
 
@@ -186,13 +202,18 @@ Then read `review-register.md` and print the final report from it, using exactly
 |----|----------|-------|---------|--------------------------|
 | AR-01 | Critical | <reviewer's title> | Fixed | <one plain line, e.g. "Retry limit set to 3 tries, 1s apart"> |
 | AR-02 | Major | <reviewer's title> | Fixed (alternative) | <one plain line> |
-| AR-03 | Minor | <reviewer's title> | Deferred | Nothing |
-| AR-04 | Nit | <reviewer's title> | Rejected | Nothing |
+| AR-03 | Major | <reviewer's title> | Deferred | Nothing |
+| AR-04 | Major | <reviewer's title> | Rejected | Nothing |
+| AR-05 | Minor | <reviewer's title> | Fixed (auto) | <one plain line> |
+| AR-06 | Nit | <reviewer's title> | Superseded | Nothing |
 
-**Totals:** N defects: F Fixed, D Deferred, R Rejected
+**Totals:** N defects: F Fixed (A of them automatically), D Deferred, R Rejected, S Superseded
 
 **Deferred, still to do:**
 - AR-03: <one sentence on the problem the spec still has>
+
+**Superseded, not applied:**
+- AR-06: <one sentence on the fix that was dropped, and which defect's fix rewrote that text>
 
 **Commit:** <short hash and subject, or "None: nothing was fixed">
 ```
@@ -200,7 +221,9 @@ Then read `review-register.md` and print the final report from it, using exactly
 Rules for the report:
 
 - One row per defect, in the original order, with the reviewer's titles.
-- `Outcome` is exactly one of `Fixed`, `Fixed (alternative)`, `Fixed (your instruction)`, `Deferred`, `Rejected`.
-- `What changed in the spec` says in plain words what the spec now says. Do not write "applied the resolution". Use `Nothing` for Deferred and Rejected.
+- `Outcome` is exactly one of `Fixed`, `Fixed (alternative)`, `Fixed (your instruction)`, `Fixed (auto)`, `Deferred`, `Rejected`, `Superseded`.
+- `What changed in the spec` says in plain words what the spec now says. Do not write "applied the resolution". Use `Nothing` for Deferred, Rejected and Superseded.
+- Every Minor and Nit row gets the same plain-language detail as the Critical and Major rows: this table is the only place the user sees them.
 - Leave out the **Deferred, still to do** section when nothing was deferred. It exists because a deferral leaves no trace in the spec.
+- Leave out the **Superseded, not applied** section when nothing was superseded.
 - When the spec is in a submodule, add one line after **Commit:**: `**Parent repo:** submodule pointer still needs committing.`
