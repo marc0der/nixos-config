@@ -1,0 +1,8 @@
+hl.on("hyprland.start", function()
+  hl.exec_cmd("waybar")
+  hl.exec_cmd("1password --silent")
+  hl.exec_cmd("flatpak run com.borgbase.Vorta --daemonize")
+  hl.exec_cmd("wal -i $(hyprctl hyprpaper listactive | head -n1 | awk '{print $NF}') -b '#0c0e10' && hyprctl reload")
+  hl.exec_cmd("wl-paste --type text --watch cliphist store")
+  hl.exec_cmd("wl-paste --type image --watch cliphist store")
+end)

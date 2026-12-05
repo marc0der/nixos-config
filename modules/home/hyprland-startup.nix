@@ -1,6 +1,6 @@
 # Hyprland Startup Programs Module
 #
-# Programs launched once when Hyprland starts (`exec-once`): Waybar, 1Password,
+# Programs launched once when Hyprland starts: Waybar, 1Password,
 # Vorta, pywal colour application, and cliphist clipboard watchers.
 #
 # Options:
@@ -23,13 +23,6 @@ with lib;
   };
 
   config = mkIf config.local.hyprland-startup.enable {
-    wayland.windowManager.hyprland.settings.exec-once = [
-      "waybar"
-      "1password --silent"
-      "flatpak run com.borgbase.Vorta --daemonize"
-      "wal -i $(hyprctl hyprpaper listactive | head -n1 | awk '{print $NF}') -b \"##0c0e10\""
-      "wl-paste --type text --watch cliphist store"
-      "wl-paste --type image --watch cliphist store"
-    ];
+    wayland.windowManager.hyprland.extraLuaFiles.hyprland-startup = ./hyprland/startup.lua;
   };
 }
