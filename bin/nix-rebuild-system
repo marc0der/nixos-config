@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 
 echo "Running system rebuild with impure evaluation..."
-sudo -E -H nixos-rebuild switch --flake /home/marco/nixos --impure
+env -u XDG_CACHE_HOME sudo -E -H nixos-rebuild switch --flake /home/marco/nixos --impure
