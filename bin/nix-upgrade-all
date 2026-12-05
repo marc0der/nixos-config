@@ -4,7 +4,7 @@ echo "Updating flake inputs..."
 sudo nix flake update --flake /home/marco/nixos
 
 echo "Upgrading system with impure evaluation..."
-sudo -E nixos-rebuild switch --flake /home/marco/nixos --impure
+sudo -E -H nixos-rebuild switch --flake /home/marco/nixos --impure
 
 echo "Upgrading home-manager with impure evaluation..."
 home-manager -b backup switch --flake /home/marco/nixos --impure
