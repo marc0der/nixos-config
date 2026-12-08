@@ -1,5 +1,6 @@
 {
   "model": "opus",
+  "autoCompactEnabled": false,
   "spinnerVerbs": {
     "mode": "replace",
     "verbs": ["Working"]
