@@ -56,6 +56,7 @@
     llmAgents.claude-desktop
     llmAgents.codex
     llmAgents.copilot-cli
+    llmAgents.omp
     llmAgents.pi
 
     # fonts
