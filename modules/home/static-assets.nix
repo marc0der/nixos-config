@@ -32,9 +32,11 @@ in
       ".claude/skills/review-spec/SKILL.md".source = ../../claude/skills/review-spec/SKILL.md;
       ".claude/skills/commit/SKILL.md".source = ../../claude/skills/commit/SKILL.md;
       ".claude/skills/metaprompt/SKILL.md".source = ../../claude/skills/metaprompt/SKILL.md;
+      ".claude/skills/grilling/SKILL.md".source = ../../claude/skills/grilling/SKILL.md;
+      ".claude/skills/domain-modeling".source = ../../claude/skills/domain-modeling;
       ".claude/skills/grill-with-docs".source = ../../claude/skills/grill-with-docs;
       ".claude/skills/grill-me/SKILL.md".source = ../../claude/skills/grill-me/SKILL.md;
-      ".claude/skills/to-prd/SKILL.md".source = ../../claude/skills/to-prd/SKILL.md;
+      ".claude/skills/to-spec/SKILL.md".source = ../../claude/skills/to-spec/SKILL.md;
       ".claude/settings.json".source = ../../claude/settings.json;
       ".claude/meterstick-command.sh" = {
         source = ../../claude/meterstick.sh;
